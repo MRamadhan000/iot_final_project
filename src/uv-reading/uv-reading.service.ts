@@ -54,4 +54,17 @@ export class UVReadingService {
       throw new InternalServerErrorException('Failed to fetch data');
     }
   }
+
+  async findLatest() {
+    try {
+      return await this.uvRepo.findOne({
+        where: {},                 // tambahkan ini
+        order: { timestamp: 'DESC' },
+      });
+    } catch (err) {
+      console.error('Error fetching latest UV reading:', err);
+      throw new InternalServerErrorException('Failed to fetch latest data');
+    }
+  }
+
 }

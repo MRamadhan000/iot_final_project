@@ -4,9 +4,9 @@ import { CreateUVReadingDto } from './dto/create-uv-reading.dto';
 
 @Controller('uv-readings')
 export class UVReadingController {
-  constructor(private readonly uvService: UVReadingService) {}
+  constructor(private readonly uvService: UVReadingService) { }
 
-  @Post()
+  @Post('all')
   create(@Body() dto: CreateUVReadingDto) {
     return this.uvService.create(dto);
   }
@@ -14,5 +14,10 @@ export class UVReadingController {
   @Get()
   findAll() {
     return this.uvService.findAll();
+  }
+
+  @Get('latest')
+  findLatest() {
+    return this.uvService.findLatest();
   }
 }
