@@ -1,3 +1,4 @@
+import { MoreThan } from 'typeorm';
 import {
   BadRequestException,
   Injectable,
@@ -67,4 +68,19 @@ export class UVReadingService {
     }
   }
 
+
+  async findLastHour() {
+    try {
+      const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000); // 1 jam sebelumnya
+      return await this.uvRepo.find({
+        where: {
+          timestamp: MoreThan(oneHourAgo), // ambil semua timestamp > 1 jam lalu
+        },
+        order: { timestamp: 'DESC' },
+      });
+    } catch (err) {
+      console.error('Error fetching last hour UV readings:', err);
+      throw new InternalServerErrorException('Failed to fetch last hour data');
+    }
+  }
 }

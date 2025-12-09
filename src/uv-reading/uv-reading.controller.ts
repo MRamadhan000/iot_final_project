@@ -20,4 +20,9 @@ export class UVReadingController {
   findLatest() {
     return this.uvService.findLatest();
   }
+
+  @Get('last-hour')
+  findLastHour() {
+    return this.uvService.findLastHour();
+  }
 }
